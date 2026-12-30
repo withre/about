@@ -1,0 +1,85 @@
+#+title: Re's badges
+#+OPTIONS: toc:nil num:nil ^:nil
+# ref:off
+# The line above tells ref this page only describes markers. The ones below are spelled exactly as you would write them.
+
+#+html:<p align="center">
+#+html:<img align="absmiddle" src="separator/left.svg" width="55" alt="">
+#+html:<img align="absmiddle" src="lang/zig-0.17.svg" width="142" alt="with Zig v0.17">
+#+html:<img align="absmiddle" src="lang/nix-flake.svg" width="141" alt="with Nix flake">
+#+html:<img align="absmiddle" src="llm/4.svg" width="121" alt="LLM assisted 4">
+#+html:<img align="absmiddle" src="separator/right.svg" width="55" alt="">
+#+html:</p>
+
+The badges in Re's READMEs come from here, not from shields.io. =ref= copies their lines in, so the links and wording have one home.
+
+** Put a row in a README
+
+In =README.org=, type one line per badge inside the header's =<p>=, with =left= and =right= at the ends:
+
+#+begin_src org
+# ref: gh:withre/about//badges/badges.org@main#left name=left
+# ref: gh:withre/about//badges/badges.org@main#zig-0.17 name=zig
+# ref: gh:withre/about//badges/badges.org@main#nix-flake name=nix
+# ref: gh:withre/about//badges/badges.org@main#llm-4 name=llm
+# ref: gh:withre/about//badges/badges.org@main#right name=right
+#+end_src
+
+In =README.md=, use =badges.md= and Markdown comments. The =<p>= is what keeps the badges side by side: without it, or with a blank line inside it, Markdown puts each one on its own line.
+
+#+begin_src markdown
+<p align="center">
+<!-- ref: gh:withre/about//badges/badges.md@main#left name=left-md -->
+<!-- ref: gh:withre/about//badges/badges.md@main#zig-0.17 name=zig-md -->
+<!-- ref: gh:withre/about//badges/badges.md@main#nix-flake name=nix-md -->
+<!-- ref: gh:withre/about//badges/badges.md@main#llm-4 name=llm-md -->
+<!-- ref: gh:withre/about//badges/badges.md@main#right name=right-md -->
+</p>
+#+end_src
+
+Then run =ref update README.org=, or =README.md=. It fills in each badge below its line. Commit the README and =ref.lock= together.
+
+** Which badges there are
+
+[[file:badges.org][badges.org]] shows them all.
+
+| name                    | badge                                                                                |
+|-------------------------+--------------------------------------------------------------------------------------|
+| =left=, =right=         | the lines at the ends of a row                                                       |
+| =zig-0.17=, =zig-any=   | with Zig v0.17, with Zig any build                                                   |
+| =nix-flake=             | with Nix flake                                                                       |
+| =rust-2024=             | with Rust 2024                                                                       |
+| =mit=                   | with MIT license; links to the repository's own =LICENSE= file                       |
+| =llm-0= to =llm-4=      | LLM assisted; the [[file:../README.md][main README]] explains the levels             |
+
+** Keep a row current
+
+Run =ref update README.org= again after you edit a marker, or to pick up changes made here. Use it instead of =ref sync=, which stays on the commit it recorded and cannot see a badge added since.
+
+In CI, run =ref check README.org --frozen= to catch hand edits. Without =--frozen=, any change to the badge lines here fails CI in every repository until each one updates.
+
+** When a README has =ref:off=
+
+A README that shows =ref= markers as examples may turn =ref= off for the whole file with =# ref:off=. Its badges are then skipped too, without an error. To update them anyway, allow it, and name the badges so the examples are left alone:
+
+#+begin_src sh
+ref update README.org --allow-off --name left,zig,nix,llm,right
+#+end_src
+
+=ref check= needs the same two flags. Without them it passes, even after a hand edit to a badge.
+
+** Add or change a badge
+
+1. Edit [[file:build.py][build.py]]. Badges are listed in =BADGES=, and the wording of each level is in =LEVELS=. A new language also needs its official logo in =logo/= and a size in =LOGOS=.
+2. Run =./build.py=. It redraws every badge and rewrites =badges.org= and =badges.md=.
+
+The list of levels in the main README is written by hand, so reword that too.
+
+** Credits
+
+- Lettering: [[https://www.dotcolon.net/fonts/route159/][Route 159]] by Sora Sagano, SIL OFL 1.1.
+- Zig mark: [[https://github.com/ziglang/logo][ziglang/logo]], CC BY-SA 4.0. The Zig badges are under the same licence.
+- NixOS logo: Simon Frankau, Tim Cuthbertson and Daniel Baker, maintained by the NixOS Marketing Team, from [[https://github.com/NixOS/branding][NixOS/branding]], CC BY 4.0.
+- Rust logo: the Rust Foundation, CC BY, under its [[https://rustfoundation.org/policy/rust-trademark-policy/][trademark policy]].
+
+The logos are scaled to fit. Rust's is also recoloured, because the original is black.
